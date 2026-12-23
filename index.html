@@ -1,34 +1,1912 @@
-<!doctype html>
-<html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Celcius Systems (Since 2005) — Authorized PVE Vacuum Elevators &amp; Luxury Home Lifts | Telangana &amp; Andhra Pradesh</title>
-    <meta
-      name="description"
-      content="Celcius Systems — Authorized Distributors of PVE Vacuum Elevators (USA) across Telangana & Andhra Pradesh since 2005. Explore Vacuum Elevators, Capsule Lifts, Square Home Lifts & Hydraulic Lifts with our AI Home Lift Visualizer. 1,800+ Installations."
-    />
-    <meta
-      name="keywords"
-      content="PVE Vacuum Elevator, Home Lift Hyderabad, Vacuum Elevator Telangana, Capsule Lift Andhra Pradesh, Hydraulic Home Lift, Square Glass Lift, Celcius Systems, Home Elevator Secunderabad"
-    />
-    <meta property="og:title" content="Celcius Systems — Elevating Beautiful Homes Since 2005" />
-    <meta
-      property="og:description"
-      content="Authorized PVE Vacuum Elevator Distributors for Telangana & Andhra Pradesh. Try our AI Home Lift Visualizer in your own room!"
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="/assets/hero-poster.jpg" />
-    <link rel="icon" type="image/png" href="/assets/celcius-logo.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="bg-[#F8FAFC] text-slate-900 antialiased selection:bg-[#FF6B00]/20 selection:text-[#0F172A]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Celcius Systems — Elevating Modern Homes With Quiet Precision</title>
+<meta name="description" content="Celcius Systems (Since 2005) — Authorized Distributors of PVE Vacuum Elevators (USA) across Telangana & Andhra Pradesh. 20+ years, 1,800+ installations, and an AI Home Lift Visualizer.">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="assets/celcius-logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================= design tokens */
+:root{
+  --ink:#05070a;          /* page black */
+  --ink-2:#0a0e12;        /* raised black */
+  --bone:#dfe7e0;         /* pale sage white display text */
+  --bone-dim:#aab4ad;
+  --muted:#78837c;
+  --line:rgba(223,231,224,.13);
+  --line-soft:rgba(223,231,224,.07);
+  --vermilion:#e0231c;    /* signature red accent */
+  --ember:#ff5a3c;        /* hover / glow accent */
+  --gold:#c9a24a;         /* subtle luxury trim */
+  --pad:clamp(18px, 3.6vw, 56px);
+  --nav-h:76px;
+  --bbar-h:68px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-io:cubic-bezier(.65,0,.35,1);
+  --vw:100vw;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{ -webkit-text-size-adjust:100%; scroll-behavior:auto; background:var(--ink); }
+body{
+  margin:0; background:var(--ink); color:var(--bone);
+  font-family:'Onest',system-ui,-apple-system,'Segoe UI','Helvetica Neue',sans-serif;
+  font-weight:300; font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+  padding-bottom:0;
+}
+@media (min-width:821px){ body{ padding-bottom:0; } }
+body.is-locked{ overflow:hidden; height:100svh; }
+::selection{ background:var(--vermilion); color:#fff; }
+img,video{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; touch-action:manipulation; }
+input,select,textarea{ font:inherit; color:inherit; }
+
+/* ============================================================= atmospheric layers */
+#ambient-canvas{
+  position:fixed; inset:0; width:var(--vw, 100%); height:100%;
+  display:block; z-index:0; pointer-events:none;
+}
+#shaft-rail{
+  position:fixed; right:clamp(10px, 3.2vw, 52px); top:0; bottom:0; width:clamp(46px, 7vw, 96px);
+  z-index:2; pointer-events:none; overflow:hidden; opacity:.48;
+}
+.shaft-frame{
+  position:absolute; inset:0; margin:0 auto; width:100%; max-width:74px;
+  border-left:1px solid rgba(223,231,224,.10);
+  border-right:1px solid rgba(223,231,224,.10);
+  background:linear-gradient(90deg, rgba(223,231,224,.025), rgba(223,231,224,0) 45%, rgba(223,231,224,.025));
+}
+.shaft-frame::before{
+  content:''; position:absolute; left:50%; top:0; bottom:0; width:1px;
+  background:repeating-linear-gradient(180deg, rgba(223,231,224,.14) 0 8px, transparent 8px 26px);
+  transform:translateX(-50%);
+}
+.shaft-cabin{
+  position:absolute; left:50%; top:12%; width:calc(100% - 14px); aspect-ratio:2/3;
+  transform:translate3d(-50%, 0, 0); will-change:transform;
+  border:1px solid rgba(223,231,224,.28);
+  border-radius:10px 10px 4px 4px;
+  background:
+    radial-gradient(90% 45% at 50% 8%, rgba(255,90,60,.28), transparent 72%),
+    linear-gradient(180deg, rgba(223,231,224,.09), rgba(5,7,10,.36) 58%, rgba(224,35,28,.16));
+  box-shadow:
+    0 0 28px rgba(224,35,28,.18),
+    inset 0 1px 0 rgba(223,231,224,.35),
+    inset 0 -2px 12px rgba(224,35,28,.22);
+}
+.shaft-cabin::before{
+  content:''; position:absolute; inset:6px; border:1px solid rgba(223,231,224,.12);
+  border-radius:6px 6px 2px 2px;
+}
+.shaft-cabin::after{
+  content:''; position:absolute; left:18%; right:18%; top:5px; height:2px;
+  background:var(--ember); box-shadow:0 0 10px var(--vermilion);
+}
+@media (max-width:820px){
+  #shaft-rail{ opacity:.22; right:6px; width:44px; }
+  .shaft-cabin{ width:32px; }
+}
+
+#vignette{
+  position:fixed; inset:0; z-index:4; pointer-events:none;
+  background:radial-gradient(125% 95% at 50% 40%, transparent 38%, rgba(2,4,6,.64) 100%);
+}
+#grain{
+  position:fixed; inset:-1px; z-index:5; pointer-events:none;
+  opacity:.055; mix-blend-mode:overlay;
+  background-repeat:repeat; background-size:180px 180px;
+}
+.page{ position:relative; z-index:10; }
+
+/* ============================================================= typography */
+.eyebrow{
+  font-size:10px; font-weight:500; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--bone-dim); text-shadow:0 1px 16px rgba(3,6,8,.9);
+  display:flex; align-items:center; gap:10px;
+}
+.eyebrow .dot{
+  width:6px; height:6px; border-radius:50%; background:var(--vermilion);
+  box-shadow:0 0 12px var(--vermilion); flex:0 0 auto;
+}
+h1,h2,h3,h4{ font-weight:400; margin:0; letter-spacing:-.01em; }
+.display{
+  text-transform:uppercase; line-height:1.05; letter-spacing:-.014em;
+  font-weight:400; text-shadow:0 2px 34px rgba(3,6,8,.76);
+}
+.h-hero{ font-size:clamp(30px, 4.4vw, 62px); }
+.h-sec{ font-size:clamp(28px, 3.8vw, 56px); }
+.body-lg{ font-size:clamp(15px, 1.08vw, 18px); line-height:1.68; color:#b4bfb7; font-weight:300; }
+.body{ font-size:14px; line-height:1.68; color:#9aa5a0; font-weight:300; }
+.num{
+  font-size:clamp(24px, 2.6vw, 38px); font-weight:300; letter-spacing:-.02em;
+  color:var(--bone); font-variant-numeric:tabular-nums;
+}
+.gold-trim{ color:var(--gold); }
+
+/* ============================================================= masked word reveal */
+[data-rv]{ opacity:0; }
+[data-rv="up"]{ transform:translate3d(0,22px,0); }
+[data-rv="fade"]{ transform:none; }
+[data-rv].rv-in{
+  opacity:1; transform:none;
+  transition:opacity .75s var(--ease-out), transform .88s var(--ease-out);
+}
+.mask-line{ display:block; overflow:hidden; }
+.word-mask{ display:inline-block; overflow:hidden; vertical-align:top; padding-bottom:.04em; }
+.word{
+  display:inline-block; opacity:0; transform:translate3d(0,110%,0);
+  transition:transform .78s var(--ease-out), opacity .48s var(--ease-out);
+  transition-delay:var(--word-delay, 0ms);
+}
+.word-reveal.rv-in .word{ opacity:1; transform:none; }
+
+/* ============================================================= navbar */
+.nav{
+  position:fixed; top:0; left:0; width:var(--vw, 100%); height:var(--nav-h); z-index:50;
+  display:flex; align-items:center; gap:20px; padding:0 var(--pad);
+  transition:transform .45s var(--ease);
+}
+.nav::before{
+  content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:rgba(5,7,10,.78);
+  backdrop-filter:blur(14px) saturate(1.1); -webkit-backdrop-filter:blur(14px) saturate(1.1);
+  opacity:0; transition:opacity .4s linear;
+}
+.nav.stuck::before{ opacity:1; }
+.nav::after{
+  content:''; position:absolute; left:var(--pad); right:var(--pad); bottom:0; height:1px;
+  background:var(--line-soft); opacity:0; transition:opacity .4s;
+}
+.nav.stuck::after{ opacity:1; }
+.nav.hide{ transform:translate3d(0,-101%,0); }
+.nav.menu-open{ transform:none; transition:none; }
+
+.brand{
+  display:flex; align-items:center; gap:12px; flex:0 0 auto; min-height:48px;
+}
+.brand-logo-wrap{
+  display:grid; place-items:center; height:40px; padding:4px 8px; border-radius:4px;
+  background:rgba(248,250,248,.96); border:1px solid rgba(223,231,224,.28);
+  box-shadow:0 8px 22px -12px rgba(0,0,0,.9);
+}
+.brand-logo-wrap img{ height:28px; width:auto; object-fit:contain; }
+.brand-tx{ display:flex; flex-direction:column; line-height:1.1; gap:3px; }
+.brand-tx b{ font-size:12px; font-weight:500; letter-spacing:.24em; text-transform:uppercase; color:var(--bone); }
+.brand-tx i{ font-style:normal; font-size:9px; letter-spacing:.28em; text-transform:uppercase; color:var(--gold); }
+
+.nav-links{ display:flex; align-items:center; gap:clamp(18px, 2.5vw, 40px); margin-left:auto; }
+.nav-link{
+  position:relative; font-size:11px; font-weight:500; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--bone-dim); display:block; height:18px; line-height:18px; overflow:hidden;
+}
+.nav-link span{ display:block; height:18px; line-height:18px; transition:transform .5s var(--ease-out), color .3s; }
+.nav-link .alt{ position:absolute; inset:0; transform:translate3d(0,100%,0); color:var(--bone); letter-spacing:.26em; }
+.nav-link:hover span{ transform:translate3d(0,-100%,0); }
+.nav-link:hover .alt{ transform:none; }
+.nav-link.on{ color:var(--bone); }
+.nav-link.on::after{ content:''; position:absolute; left:0; bottom:0; width:100%; height:1px; background:var(--vermilion); }
+
+.nav-cta-desk{
+  min-height:40px; padding:0 18px; border:1px solid var(--line); border-radius:999px;
+  font-size:10px; font-weight:500; letter-spacing:.2em; text-transform:uppercase;
+  display:inline-flex; align-items:center; gap:8px; color:var(--bone);
+  transition:border-color .3s, background .3s, color .3s;
+}
+.nav-cta-desk:hover{ border-color:var(--vermilion); background:rgba(224,35,28,.16); }
+
+.nav-burger{
+  margin-left:auto; width:48px; height:48px; position:relative; flex:0 0 auto;
+  display:none; align-items:center; justify-content:center;
+}
+.nav-burger i{
+  position:absolute; right:10px; height:1.5px; background:var(--bone);
+  transition:width .4s var(--ease-out), transform .4s var(--ease-out), top .4s var(--ease-out);
+}
+.nav-burger i:nth-child(1){ top:19px; width:26px; }
+.nav-burger i:nth-child(2){ top:28px; width:18px; }
+.nav-burger.active i:nth-child(1){ top:23px; width:26px; transform:rotate(45deg); }
+.nav-burger.active i:nth-child(2){ top:23px; width:26px; transform:rotate(-45deg); }
+
+/* ============================================================= hero */
+.hero{
+  position:relative; min-height:100svh; padding:0 var(--pad);
+  display:flex; flex-direction:column; overflow:hidden;
+}
+.hero-video-wrap{
+  position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none;
+}
+.hero-video{
+  width:100%; height:100%; object-fit:cover; object-position:center;
+  filter:brightness(.44) contrast(1.12) saturate(.74);
+  transform:scale(1.03);
+  will-change:transform;
+}
+.hero-glow{
+  position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:
+    radial-gradient(62% 52% at 72% 28%, rgba(224,35,28,.34), rgba(224,35,28,.10) 44%, transparent 72%),
+    linear-gradient(180deg, rgba(5,7,10,.76) 0%, rgba(5,7,10,.28) 38%, rgba(5,7,10,.78) 76%, var(--ink) 100%),
+    linear-gradient(90deg, rgba(5,7,10,.88) 0%, rgba(5,7,10,.45) 48%, rgba(5,7,10,.15) 100%);
+}
+.hero-top{
+  position:relative; z-index:3;
+  padding-top:calc(var(--nav-h) + clamp(28px, 6vh, 72px));
+  max-width:min(680px, 100%);
+}
+.hero-top .eyebrow{ margin-bottom:20px; }
+.hero h1{ margin-bottom:18px; }
+.hero-sub{ max-width:46ch; color:#c0cbc3; text-shadow:0 1px 22px rgba(3,6,8,.92); }
+
+.hero-actions{
+  display:flex; flex-wrap:wrap; gap:12px; margin-top:28px;
+}
+.btn-primary,.btn-ghost,.btn-wa{
+  min-height:48px; padding:0 22px; border-radius:999px;
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  font-size:11px; font-weight:500; letter-spacing:.18em; text-transform:uppercase;
+  transition:transform .28s var(--ease-out), border-color .3s, background .3s, color .3s;
+}
+.btn-primary{
+  background:var(--vermilion); color:#fff; border:1px solid var(--vermilion);
+  box-shadow:0 14px 34px -14px rgba(224,35,28,.85);
+}
+.btn-primary:hover{ background:var(--ember); border-color:var(--ember); transform:translate3d(0,-2px,0); }
+.btn-ghost{
+  border:1px solid var(--line); background:rgba(10,14,18,.62); color:var(--bone);
+  backdrop-filter:blur(8px);
+}
+.btn-ghost:hover{ border-color:var(--bone); transform:translate3d(0,-2px,0); }
+.btn-wa{
+  border:1px solid rgba(201,162,74,.45); background:rgba(10,14,18,.75); color:var(--bone);
+}
+.btn-wa:hover{ border-color:var(--gold); color:#fff; background:rgba(201,162,74,.16); transform:translate3d(0,-2px,0); }
+
+.hero-controls{
+  position:relative; z-index:3; display:flex; align-items:center; gap:8px; margin-top:18px;
+}
+.ctrl-btn{
+  min-height:48px; min-width:48px; padding:0 14px; border-radius:999px;
+  border:1px solid var(--line); background:rgba(5,7,10,.55);
+  color:var(--bone-dim); font-size:10px; letter-spacing:.18em; text-transform:uppercase;
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  transition:border-color .3s, color .3s;
+}
+.ctrl-btn:hover{ border-color:var(--bone); color:var(--bone); }
+
+.hero-spacer{ flex:1 1 auto; min-height:clamp(44px, 12vh, 140px); }
+.hero-foot{ position:relative; z-index:3; padding-bottom:clamp(28px, 4.8vh, 46px); }
+.chapters{
+  display:grid; grid-template-columns:repeat(4, minmax(0,1fr));
+  gap:clamp(12px, 2.2vw, 34px);
+  border-top:1px solid var(--line-soft); padding-top:20px;
+}
+.chip{
+  display:flex; flex-direction:column; gap:6px; align-items:flex-start;
+  min-height:48px; padding:8px 0; text-align:left; cursor:pointer;
+  transition:transform .3s var(--ease-out);
+}
+.chip .num{ line-height:1; color:var(--bone); transition:color .3s; }
+.chip b{
+  display:block; font-size:11px; font-weight:500; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--bone-dim); transition:color .3s;
+}
+.chip p{ margin:0; font-size:11px; line-height:1.45; color:var(--muted); }
+.chip:hover .num,.chip.on .num{ color:var(--ember); }
+.chip:hover b,.chip.on b{ color:var(--bone); }
+.chip:hover{ transform:translate3d(0,-2px,0); }
+
+/* ============================================================= sections */
+.sec{
+  position:relative; padding:clamp(64px, 10vh, 132px) var(--pad);
+  overflow-x:clip;
+}
+.sec-head{
+  display:flex; align-items:baseline; gap:14px;
+  margin-bottom:clamp(26px, 4.5vh, 52px);
+}
+.sec-head .k{
+  font-size:10px; font-weight:500; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--muted); white-space:nowrap;
+}
+.sec-head .k b{ color:var(--vermilion); font-weight:500; }
+.rule{ flex:1 1 auto; height:1px; background:var(--line-soft); }
+
+/* Chapter 01 — About / Stats */
+.gate-grid{
+  display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:clamp(28px, 5vw, 72px); align-items:center;
+}
+.gate-copy{ display:flex; flex-direction:column; gap:18px; }
+.gate-copy .lead{ font-size:clamp(16px, 1.25vw, 20px); line-height:1.62; color:#c8d3cb; }
+.villa-frame{
+  position:relative; border:1px solid var(--line); background:var(--ink-2);
+  overflow:hidden; aspect-ratio:4/5; max-height:560px; width:100%;
+}
+.villa-frame img{
+  width:100%; height:100%; object-fit:cover;
+  filter:brightness(.88) contrast(1.06);
+}
+.villa-cap{
+  position:absolute; left:0; right:0; bottom:0; padding:16px 18px;
+  background:linear-gradient(transparent, rgba(5,7,10,.92));
+  display:flex; justify-content:space-between; align-items:flex-end; gap:10px;
+}
+.villa-cap b{ font-size:11px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--bone); }
+.villa-cap span{ font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); }
+
+.gate-stats{
+  display:grid; grid-template-columns:repeat(4, minmax(0,1fr));
+  margin-top:clamp(34px, 6vh, 64px);
+  border-top:1px solid var(--line-soft);
+  border-bottom:1px solid var(--line-soft);
+}
+.gate-stats > div{
+  padding:20px 16px; border-left:1px solid var(--line-soft);
+}
+.gate-stats > div:last-child{ border-right:1px solid var(--line-soft); }
+.gate-stats b{ display:block; font-size:clamp(24px, 2.5vw, 38px); font-weight:300; letter-spacing:-.02em; color:var(--bone); }
+.gate-stats span{ display:block; margin-top:4px; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+
+/* Chapter 02 — AI Home Lift Visualizer */
+.viz-shell{
+  border:1px solid var(--line); background:linear-gradient(180deg, rgba(10,14,18,.94), rgba(5,7,10,.96));
+  padding:clamp(16px, 3vw, 32px);
+}
+.viz-grid{
+  display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);
+  gap:clamp(20px, 3vw, 36px); align-items:start;
+}
+.viz-grid > *{ min-width:0; max-width:100%; }
+.viz-inputs{
+  display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;
+}
+.viz-input-btn{
+  min-height:52px; padding:0 16px; border:1px solid var(--line); border-radius:4px;
+  background:rgba(223,231,224,.04); color:var(--bone);
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  font-size:11px; font-weight:500; letter-spacing:.16em; text-transform:uppercase;
+  transition:border-color .25s, background .25s, color .25s;
+}
+.viz-input-btn.is-primary{
+  border-color:var(--vermilion); background:rgba(224,35,28,.16);
+}
+.viz-input-btn:hover{ border-color:var(--ember); background:rgba(224,35,28,.24); color:#fff; }
+
+.viz-sample-row{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+  margin-bottom:14px; font-size:11px; color:var(--muted);
+}
+.viz-link{
+  min-height:40px; padding:0 12px; border:1px solid var(--line-soft); border-radius:999px;
+  color:var(--bone-dim); font-size:10px; letter-spacing:.16em; text-transform:uppercase;
+  display:inline-flex; align-items:center; gap:6px;
+}
+.viz-link:hover{ color:var(--bone); border-color:var(--gold); }
+
+.viz-canvas-box{
+  position:relative; width:100%; aspect-ratio:4/3; min-height:240px;
+  background:#040608; border:1px solid var(--line); overflow:hidden;
+  touch-action:none;
+}
+.viz-empty{
+  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; text-align:center; padding:24px; gap:10px;
+  background:
+    radial-gradient(60% 50% at 50% 45%, rgba(224,35,28,.12), transparent 72%),
+    var(--ink-2);
+}
+.viz-empty svg{ width:36px; height:36px; color:var(--vermilion); opacity:.9; }
+.viz-empty b{ font-size:13px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--bone); }
+.viz-empty p{ margin:0; max-width:34ch; font-size:12px; color:var(--muted); }
+
+.compare-layer{
+  position:absolute; inset:0; width:100%; height:100%; user-select:none;
+}
+.compare-layer img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none;
+}
+.compare-before{
+  position:absolute; inset:0; overflow:hidden; clip-path:inset(0 82% 0 0);
+}
+.compare-handle{
+  position:absolute; top:0; bottom:0; left:18%; width:2px; background:var(--bone);
+  box-shadow:0 0 18px rgba(0,0,0,.9); pointer-events:none;
+}
+.compare-knob{
+  position:absolute; top:50%; left:50%; width:42px; height:42px;
+  transform:translate(-50%,-50%); border-radius:50%;
+  background:var(--ink); border:1px solid var(--bone);
+  display:grid; place-items:center; color:var(--bone);
+  box-shadow:0 8px 24px rgba(0,0,0,.85);
+}
+.compare-badge{
+  position:absolute; top:10px; padding:5px 10px; font-size:9px; font-weight:500;
+  letter-spacing:.18em; text-transform:uppercase; background:rgba(5,7,10,.82);
+  border:1px solid var(--line); color:var(--bone); pointer-events:none;
+}
+.compare-badge.left{ left:10px; }
+.compare-badge.right{ right:10px; border-color:rgba(224,35,28,.65); color:#fff; background:rgba(224,35,28,.82); }
+.compare-range{
+  position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:ew-resize; margin:0;
+}
+
+/* Vermilion progress overlay */
+.viz-progress{
+  position:absolute; inset:0; z-index:8; display:none; flex-direction:column;
+  align-items:center; justify-content:center; padding:24px; text-align:center;
+  background:rgba(5,7,10,.86); backdrop-filter:blur(6px);
+}
+.viz-progress.on{ display:flex; }
+.viz-bar-track{
+  width:min(280px, 80%); height:2px; background:rgba(223,231,224,.16);
+  position:relative; overflow:hidden; margin:16px 0 10px;
+}
+.viz-bar-fill{
+  position:absolute; inset:0 100% 0 0; background:linear-gradient(90deg, var(--vermilion), var(--ember));
+  box-shadow:0 0 12px var(--vermilion);
+  transition:right .25s linear;
+}
+.viz-progress b{ font-size:11px; letter-spacing:.22em; text-transform:uppercase; font-weight:500; color:var(--bone); }
+.viz-progress span{ font-size:12px; color:var(--bone-dim); }
+
+/* Draft positioning controls (shown in instant draft mode) */
+.draft-sliders{
+  margin-top:12px; padding:12px 14px; border:1px solid var(--line-soft);
+  background:rgba(5,7,10,.65); display:none;
+  grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px;
+}
+.draft-sliders.on{ display:grid; }
+.draft-sliders label{
+  display:flex; flex-direction:column; gap:6px; font-size:10px;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--bone-dim);
+}
+.draft-sliders input[type="range"]{
+  width:100%; accent-color:var(--vermilion); min-height:28px;
+}
+
+.viz-status{
+  margin-top:12px; padding:10px 14px; border-left:2px solid var(--gold);
+  background:rgba(201,162,74,.08); font-size:12px; color:#d2cbb6; display:none;
+}
+.viz-status.on{ display:block; }
+.viz-status.is-err{ border-left-color:var(--vermilion); background:rgba(224,35,28,.12); color:#f3c4c2; }
+
+.viz-out-actions{
+  display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px;
+}
+.viz-out-actions .btn-primary,.viz-out-actions .btn-ghost{ width:100%; padding:0 12px; font-size:10px; letter-spacing:.14em; }
+.viz-out-actions button:disabled{ opacity:.38; pointer-events:none; }
+
+/* Horizontal Thumb-Friendly Lift Selector */
+.selector-head{
+  display:flex; align-items:baseline; justify-content:space-between; margin-bottom:12px;
+}
+.selector-head b{ font-size:11px; letter-spacing:.2em; text-transform:uppercase; font-weight:500; color:var(--bone); }
+.selector-head span{ font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+
+.lift-strip{
+  display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x proximity;
+  width:100%; max-width:100%; min-width:0;
+  padding-bottom:10px; -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin; scrollbar-color:var(--vermilion) rgba(223,231,224,.08);
+}
+.lift-strip::-webkit-scrollbar{ height:4px; }
+.lift-strip::-webkit-scrollbar-track{ background:rgba(223,231,224,.06); }
+.lift-strip::-webkit-scrollbar-thumb{ background:var(--vermilion); }
+
+.lift-chip{
+  flex:0 0 132px; min-height:48px; scroll-snap-align:start;
+  border:1px solid var(--line); background:var(--ink-2);
+  padding:8px; text-align:left; display:flex; flex-direction:column; gap:8px;
+  transition:border-color .25s, transform .25s var(--ease-out), background .25s;
+}
+.lift-chip:hover{ border-color:rgba(223,231,224,.4); transform:translate3d(0,-2px,0); }
+.lift-chip.on{ border-color:var(--vermilion); background:rgba(224,35,28,.12); }
+.lift-chip-img{
+  width:100%; height:112px; background:#f4f6f4; overflow:hidden;
+  display:grid; place-items:center; padding:4px;
+}
+.lift-chip-img img{ width:100%; height:100%; object-fit:contain; }
+.lift-chip-cat{ font-size:9px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); }
+.lift-chip-name{ font-size:11px; line-height:1.3; color:var(--bone); font-weight:400; }
+
+@media (min-width:980px){
+  .lift-strip{
+    display:grid; grid-template-columns:repeat(2, minmax(0,1fr));
+    max-height:490px; overflow-y:auto; overflow-x:hidden; padding-right:4px;
+  }
+  .lift-chip{ flex:initial; }
+}
+
+.viz-prompt-note{
+  margin-top:12px; padding-top:12px; border-top:1px solid var(--line-soft);
+  font-size:11px; color:var(--muted); line-height:1.5;
+}
+.viz-prompt-note b{ color:var(--bone-dim); font-weight:500; }
+
+/* Engineering Strip */
+.eng-strip{
+  display:grid; grid-template-columns:repeat(5, minmax(0,1fr));
+  border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft);
+  background:rgba(10,14,18,.58);
+}
+.eng-item{
+  padding:22px 18px; border-left:1px solid var(--line-soft);
+  display:flex; flex-direction:column; gap:8px;
+}
+.eng-item:last-child{ border-right:1px solid var(--line-soft); }
+.eng-item .k{ font-size:10px; letter-spacing:.2em; color:var(--vermilion); font-variant-numeric:tabular-nums; }
+.eng-item b{ font-size:13px; font-weight:500; letter-spacing:.04em; text-transform:uppercase; color:var(--bone); }
+.eng-item p{ margin:0; font-size:12px; color:var(--muted); line-height:1.5; }
+
+/* Chapter 03 — Indicative Pricing Atlas (.cur / .les grid) */
+.cur-head{
+  display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
+  gap:clamp(20px, 4vw, 60px); align-items:end; margin-bottom:clamp(28px, 5vh, 54px);
+}
+.cur{
+  display:grid; grid-template-columns:repeat(6, minmax(0,1fr));
+  gap:1px; background:var(--line-soft); border:1px solid var(--line-soft);
+}
+.les{
+  position:relative; display:flex; flex-direction:column; align-items:flex-start;
+  min-height:220px; padding:24px; gap:12px; background:rgba(5,7,10,.92);
+  overflow:hidden; transition:padding .4s var(--ease-out), background .35s;
+}
+.les:nth-child(-n+2){ grid-column:span 3; }
+.les:nth-child(n+3){ grid-column:span 3; }
+@media (min-width:1080px){
+  .les:nth-child(-n+2){ grid-column:span 3; }
+  .les:nth-child(n+3){ grid-column:span 2; }
+  .les:last-child{ grid-column:span 2; }
+}
+.les::before{
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(145deg, rgba(224,35,28,.13), transparent 58%);
+  opacity:0; transition:opacity .45s var(--ease);
+}
+.les:hover::before{ opacity:1; }
+.les:hover{ background:rgba(10,14,18,.96); }
+.les .k{ font-size:11px; letter-spacing:.18em; color:var(--muted); font-variant-numeric:tabular-nums; }
+.les:hover .k{ color:var(--vermilion); }
+.les h3{ font-size:clamp(18px, 1.7vw, 24px); font-weight:400; color:var(--bone); line-height:1.2; }
+.les p{ margin:0; font-size:13px; color:var(--muted); line-height:1.55; }
+.les .t{
+  margin-top:auto; font-size:clamp(18px, 1.6vw, 22px); font-weight:400;
+  color:var(--gold); font-variant-numeric:tabular-nums; letter-spacing:-.01em;
+}
+.les .bar{
+  position:absolute; left:0; bottom:0; height:1px; width:100%; background:var(--vermilion);
+  transform:scaleX(0); transform-origin:left; transition:transform .55s var(--ease-out);
+}
+.les:hover .bar{ transform:scaleX(1); }
+.price-note{
+  margin-top:16px; font-size:12px; color:var(--muted); letter-spacing:.04em;
+}
+
+/* Chapter 04 — Lift Families & Partner Brands */
+.family-grid{
+  display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px;
+}
+.family-card{
+  position:relative; border:1px solid var(--line); background:var(--ink-2);
+  display:flex; flex-direction:column; overflow:hidden;
+  transition:border-color .35s, transform .35s var(--ease-out);
+}
+.family-card:hover{ border-color:rgba(223,231,224,.38); transform:translate3d(0,-3px,0); }
+.family-img{
+  aspect-ratio:4/5; background:#f2f4f2; padding:14px; display:grid; place-items:center;
+}
+.family-img img{ width:100%; height:100%; object-fit:contain; }
+.family-body{ padding:16px; display:flex; flex-direction:column; gap:6px; flex:1 1 auto; }
+.family-body .k{ font-size:10px; letter-spacing:.2em; color:var(--vermilion); }
+.family-body h3{ font-size:17px; text-transform:uppercase; letter-spacing:.04em; color:var(--bone); }
+.family-body p{ margin:0; font-size:12px; color:var(--muted); line-height:1.5; flex:1 1 auto; }
+.family-body button{
+  margin-top:10px; min-height:48px; width:100%; border:1px solid var(--line);
+  font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--bone);
+  transition:background .25s, border-color .25s;
+}
+.family-body button:hover{ background:var(--vermilion); border-color:var(--vermilion); color:#fff; }
+
+.brands-grid{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  gap:1px; background:var(--line-soft); border:1px solid var(--line-soft); margin-top:42px;
+}
+.brand-item{
+  padding:22px; background:rgba(5,7,10,.9); display:flex; flex-direction:column; gap:4px;
+}
+.brand-item b{ font-size:16px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:var(--bone); }
+.brand-item span{ font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); }
+
+/* Contact Section */
+.contact-panel{
+  border:1px solid var(--line); background:rgba(10,14,18,.88);
+  padding:clamp(22px, 4vw, 48px);
+  display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:clamp(26px, 4vw, 54px);
+}
+.wa-dual{
+  display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:24px;
+}
+.wa-card{
+  min-height:60px; padding:14px 16px; border:1px solid var(--line);
+  background:rgba(5,7,10,.72); display:flex; align-items:center; gap:12px;
+  transition:border-color .25s, background .25s, transform .25s var(--ease-out);
+}
+.wa-card.primary{ border-color:rgba(224,35,28,.65); background:rgba(224,35,28,.12); }
+.wa-card:hover{ border-color:var(--ember); background:rgba(224,35,28,.2); transform:translate3d(0,-2px,0); }
+.wa-card svg{ width:22px; height:22px; flex:0 0 auto; color:var(--ember); }
+.wa-card b{ display:block; font-size:11px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:var(--bone); }
+.wa-card span{ display:block; font-size:12px; color:var(--bone-dim); }
+
+.visit-form{ display:flex; flex-direction:column; gap:12px; }
+.visit-form input,.visit-form select,.visit-form textarea{
+  width:100%; min-height:48px; padding:12px 14px;
+  background:rgba(5,7,10,.88); border:1px solid var(--line); color:var(--bone);
+  font-size:14px; outline:none; transition:border-color .25s;
+}
+.visit-form textarea{ min-height:84px; resize:vertical; }
+.visit-form input:focus,.visit-form select:focus,.visit-form textarea:focus{ border-color:var(--vermilion); }
+
+/* Footer */
+.foot{
+  position:relative; padding:clamp(48px, 8vh, 88px) var(--pad) clamp(32px, 5vh, 48px);
+  border-top:1px solid var(--line-soft); background:rgba(4,6,9,.96);
+}
+.foot-grid{
+  display:grid; grid-template-columns:minmax(0,1.4fr) repeat(2, minmax(0,.8fr));
+  gap:clamp(26px, 4vw, 56px);
+}
+.foot-brand{ display:flex; flex-direction:column; gap:14px; }
+.foot-brand p{ margin:0; max-width:44ch; font-size:14px; color:var(--bone-dim); }
+.foot h4{
+  margin:0 0 14px; font-size:10px; font-weight:500; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--muted);
+}
+.foot ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+.foot li,.foot li a{ font-size:13px; color:#96a19a; transition:color .25s; }
+.foot li a:hover{ color:var(--bone); }
+.foot-base{
+  display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
+  margin-top:clamp(32px, 5vh, 56px); padding-top:20px; border-top:1px solid var(--line-soft);
+  font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted);
+}
+
+/* Sticky Mobile Bottom Action Bar */
+.mobile-bar{
+  position:fixed; left:0; bottom:0; width:var(--vw, 100%);
+  height:calc(var(--bbar-h) + env(safe-area-inset-bottom, 0px));
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+  z-index:55; display:none; grid-template-columns:1.15fr 1fr 1fr; gap:8px;
+  background:rgba(5,7,10,.90);
+  backdrop-filter:blur(14px) saturate(1.1); -webkit-backdrop-filter:blur(14px) saturate(1.1);
+  border-top:1px solid var(--line);
+}
+.mbar-btn{
+  min-height:48px; border-radius:6px; border:1px solid var(--line);
+  background:rgba(223,231,224,.04); color:var(--bone);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  font-size:9px; font-weight:500; letter-spacing:.14em; text-transform:uppercase;
+}
+.mbar-btn.scan{
+  background:var(--vermilion); border-color:var(--vermilion); color:#fff;
+}
+.mbar-btn svg{ width:17px; height:17px; }
+
+/* Subtle desktop cursor dot (fine pointers only) */
+.cur-dot{
+  position:fixed; z-index:80; top:0; left:0; width:24px; height:24px; margin:-12px 0 0 -12px;
+  border:1px solid rgba(223,231,224,.38); border-radius:50%; pointer-events:none;
+  transition:width .3s var(--ease-out), height .3s var(--ease-out), margin .3s var(--ease-out), border-color .3s;
+  opacity:0;
+}
+.cur-dot.act{ width:46px; height:46px; margin:-23px 0 0 -23px; border-color:var(--ember); }
+@media (hover:hover) and (pointer:fine){ .cur-dot{ opacity:.9; } }
+
+/* ============================================================= responsive */
+@media (max-width:1080px){
+  .eng-strip{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .eng-item{ border-bottom:1px solid var(--line-soft); }
+  .family-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .brands-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+}
+@media (max-width:979px){
+  .viz-grid{ grid-template-columns:minmax(0,1fr); }
+  .gate-grid,.contact-panel,.cur-head{ grid-template-columns:1fr; }
+  .cur{ grid-template-columns:1fr; }
+  .les:nth-child(n){ grid-column:auto !important; min-height:0; }
+}
+@media (max-width:820px){
+  .nav-cta-desk{ display:none; }
+  .nav-burger{ display:flex; }
+  .nav-links{
+    display:flex; position:fixed; top:0; left:0; right:0; bottom:0; width:100vw;
+    padding:calc(var(--nav-h) + 28px) var(--pad) calc(var(--bbar-h) + 32px);
+    flex-direction:column; align-items:flex-start; gap:0;
+    background:rgba(5,7,10,.98); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+    transform:translate3d(100%,0,0); opacity:0; visibility:hidden; pointer-events:none;
+    transition:transform .5s var(--ease-out), opacity .35s, visibility 0s linear .5s;
+  }
+  .nav.menu-open .nav-links{
+    transform:none; opacity:1; visibility:visible; pointer-events:auto; transition-delay:0s;
+  }
+  .nav-links .nav-link{
+    width:100%; height:auto; min-height:52px; padding:16px 0; overflow:visible;
+    border-bottom:1px solid var(--line-soft); font-size:16px; line-height:1.2;
+  }
+  .nav-links .nav-link span{ height:auto; line-height:1.2; transform:none !important; }
+  .nav-links .nav-link .alt{ position:static; margin-top:4px; font-size:10px; color:var(--muted); }
+  html.nav-open,html.nav-open body{ overflow:hidden; }
+
+  .foot{ padding-bottom:calc(var(--bbar-h) + 52px + env(safe-area-inset-bottom, 0px)); }
+  .mobile-bar{ display:grid; }
+  .chapters{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px 16px; }
+  .gate-stats{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .gate-stats > div{ border-bottom:1px solid var(--line-soft); }
+  .wa-dual,.draft-sliders{ grid-template-columns:1fr; }
+  .foot-grid{ grid-template-columns:1fr; }
+  .brand-tx i{ display:none; }
+}
+@media (max-width:480px){
+  .family-grid{ grid-template-columns:1fr 1fr; gap:10px; }
+  .brands-grid{ grid-template-columns:1fr 1fr; }
+  .hero-actions .btn-primary,.hero-actions .btn-ghost{ width:100%; }
+  .eng-strip{ grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion:reduce){
+  *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+  [data-rv]{ opacity:1 !important; transform:none !important; }
+  .word{ opacity:1 !important; transform:none !important; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+<!-- Subtle floating vertical glass lift silhouette -->
+<div id="shaft-rail" aria-hidden="true">
+  <div class="shaft-frame">
+    <div class="shaft-cabin" id="shaft-cabin"></div>
+  </div>
+</div>
+
+<div id="vignette" aria-hidden="true"></div>
+<div id="grain" aria-hidden="true"></div>
+<div class="cur-dot" id="cursor" aria-hidden="true"></div>
+
+<!-- ============================================================ navbar -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top" data-cursor aria-label="Celcius Systems Since 2005">
+    <span class="brand-logo-wrap">
+      <img src="assets/celcius-logo.png" alt="Celcius Systems Logo" width="120" height="28">
+    </span>
+    <span class="brand-tx"><b>CELCIUS SYSTEMS</b><i>SINCE 2005</i></span>
+  </a>
+
+  <nav class="nav-links" id="navlinks" aria-label="Primary">
+    <a class="nav-link" href="#about" data-cursor><span>About</span><span class="alt">Chapter 01</span></a>
+    <a class="nav-link" href="#visualizer" data-cursor><span>AI Visualizer</span><span class="alt">Chapter 02</span></a>
+    <a class="nav-link" href="#pricing" data-cursor><span>Pricing Atlas</span><span class="alt">Chapter 03</span></a>
+    <a class="nav-link" href="#collection" data-cursor><span>Collection</span><span class="alt">Chapter 04</span></a>
+    <a class="nav-link" href="#contact" data-cursor><span>Contact</span><span class="alt">Site Visit</span></a>
+  </nav>
+
+  <a class="nav-cta-desk" href="#visualizer" data-cursor>Scan Home</a>
+  <button class="nav-burger" type="button" aria-label="Toggle Menu" aria-controls="navlinks" aria-expanded="false">
+    <i></i><i></i>
+  </button>
+</header>
+
+<main class="page" id="top">
+
+<!-- ============================================================ hero -->
+<section class="hero" id="hero">
+  <div class="hero-video-wrap" aria-hidden="true">
+    <video class="hero-video" id="hero-video"
+           src="assets/hero-video.mp4"
+           poster="assets/hero-poster.jpg"
+           autoplay muted loop playsinline preload="metadata"></video>
+  </div>
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <div class="hero-top">
+    <div class="eyebrow" data-rv="fade">
+      <span class="dot"></span>
+      Authorized PVE Distributors · Telangana &amp; Andhra Pradesh
+    </div>
+    <h1 class="display h-hero">
+      <span class="mask-line">Elevating modern</span>
+      <span class="mask-line">homes with quiet</span>
+      <span class="mask-line">precision.</span>
+    </h1>
+    <p class="hero-sub body-lg" data-rv="up">
+      Panoramic PVE Vacuum Elevators (USA), Capsule, Square Glass, and Hydraulic home lifts —
+      engineered since 2005 with zero pit, zero headroom, and zero civil shaft.
+    </p>
+
+    <div class="hero-actions" data-rv="up">
+      <a class="btn-primary" href="#visualizer" data-cursor>Scan Your Home (AI)</a>
+      <a class="btn-ghost" href="#contact" data-cursor>Request Site Visit</a>
+    </div>
+
+    <div class="hero-controls" data-rv="fade">
+      <button type="button" class="ctrl-btn" id="btn-play" aria-label="Pause background video">Pause</button>
+      <button type="button" class="ctrl-btn" id="btn-mute" aria-label="Unmute background video">Unmute</button>
+    </div>
+  </div>
+
+  <div class="hero-spacer"></div>
+
+  <div class="hero-foot">
+    <div class="chapters" aria-label="Lift categories index">
+      <button type="button" class="chip on" data-jump-cat="vacuum" data-rv="up" data-cursor>
+        <span class="num">01</span>
+        <b>Vacuum Elevators</b>
+        <p>Air pressure moves the cabin. 360° panoramic view.</p>
+      </button>
+      <button type="button" class="chip" data-jump-cat="capsule" data-rv="up" data-cursor>
+        <span class="num">02</span>
+        <b>Capsule Lifts</b>
+        <p>Curved glass cabins with ambient LED styling.</p>
+      </button>
+      <button type="button" class="chip" data-jump-cat="square" data-rv="up" data-cursor>
+        <span class="num">03</span>
+        <b>Square Home Lifts</b>
+        <p>Slim architectural frames for multi-level villas.</p>
+      </button>
+      <button type="button" class="chip" data-jump-cat="hydraulic" data-rv="up" data-cursor>
+        <span class="num">04</span>
+        <b>Hydraulic Lifts</b>
+        <p>Whisper-quiet piston drive for up to 4 persons.</p>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ chapter 01: about -->
+<section class="sec" id="about">
+  <div class="sec-head" data-rv="fade">
+    <span class="k"><b>01</b> — Celcius Systems</span>
+    <span class="rule"></span>
+    <span class="k">Since 2005</span>
+  </div>
+
+  <div class="gate-grid">
+    <div class="gate-copy">
+      <h2 class="display h-sec" data-rv="up">Crafted vertical living, zero civil chaos.</h2>
+      <p class="lead" data-rv="up">
+        Founded in 2005 in Secunderabad by Ashok Kumar Kanuri, Celcius Systems is the authorized
+        distributor of <strong style="color:var(--bone);font-weight:500;">PVE Vacuum Elevators (USA)</strong>
+        across Telangana and Andhra Pradesh.
+      </p>
+      <p class="body" data-rv="up">
+        From initial site evaluation and precision erection to operational training and responsive
+        after-sales maintenance, every installation is delivered as an enduring architectural centerpiece.
+      </p>
+      <div class="hero-actions" style="margin-top:8px;" data-rv="up">
+        <a class="btn-wa" href="https://wa.me/919848448811?text=Hi%20Celcius%20Systems%2C%20I%20want%20details%20and%20a%20quote%20for%20a%20Home%20Lift." target="_blank" rel="noopener noreferrer" data-cursor>
+          WhatsApp Sales · +91 98484 48811
+        </a>
+      </div>
+    </div>
+
+    <figure class="villa-frame" style="margin:0;" data-rv="up">
+      <img src="assets/villa-installed-pve.jpg" alt="PVE Vacuum Elevator installed inside a luxury duplex villa by Celcius Systems" loading="lazy" decoding="async">
+      <figcaption class="villa-cap">
+        <b>PVE Classic White / Gold</b>
+        <span>Installed Villa · Hyderabad</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="gate-stats" data-rv="up">
+    <div><b>20+</b><span>Years Experience</span></div>
+    <div><b>1,800+</b><span>Installations</span></div>
+    <div><b>93%</b><span>Positive Feedbacks</span></div>
+    <div><b>TS &amp; AP</b><span>Authorized PVE</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ chapter 02: AI visualizer -->
+<section class="sec" id="visualizer">
+  <div class="sec-head" data-rv="fade">
+    <span class="k"><b>02</b> — Scan Your Home (AI Visualizer)</span>
+    <span class="rule"></span>
+    <span class="k">Zero-Hang Mobile Studio</span>
+  </div>
+
+  <div class="cur-head" style="margin-bottom:26px;">
+    <h2 class="display h-sec" data-rv="up">Place any lift inside your real room.</h2>
+    <p class="body-lg" data-rv="up">
+      Capture with your rear camera or pick a photo from your gallery. Images are automatically
+      compressed to 1024px on-device so your phone never lags — then tap any lift model to preview it.
+    </p>
+  </div>
+
+  <div class="viz-shell" data-rv="up">
+    <div class="viz-grid">
+      <!-- Left: Camera/Gallery & Before/After Preview -->
+      <div>
+        <div class="viz-inputs">
+          <button type="button" class="viz-input-btn is-primary" id="btn-camera">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="18" height="18"><path d="M4 8h3l2-2h6l2 2h3v10H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            <span>Camera</span>
+          </button>
+          <button type="button" class="viz-input-btn" id="btn-gallery">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="18" height="18"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>
+            <span>Gallery</span>
+          </button>
+        </div>
+        <input id="camera-input" type="file" accept="image/*" capture="environment" hidden>
+        <input id="gallery-input" type="file" accept="image/*" hidden>
+
+        <div class="viz-sample-row">
+          <span id="room-meta">No home photo loaded yet</span>
+          <button type="button" class="viz-link" id="btn-sample">Try Sample Duplex Foyer →</button>
+        </div>
+
+        <div class="viz-canvas-box" id="viz-box">
+          <div class="viz-empty" id="viz-empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="12" y1="2" x2="12" y2="22"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/></svg>
+            <b>Scan Your Living Space</b>
+            <p>Tap Camera or Gallery above, or load our sample Hyderabad foyer, then pick a lift model to preview.</p>
+          </div>
+
+          <!-- Raw room preview before any lift generated -->
+          <img id="room-only-img" alt="Uploaded home interior" style="display:none;width:100%;height:100%;object-fit:cover;">
+
+          <!-- Touch-friendly Before / After comparison slider -->
+          <div class="compare-layer" id="compare-layer" style="display:none;">
+            <img id="after-img" alt="Room with selected home lift placed inside">
+            <div class="compare-before" id="compare-before">
+              <img id="before-img" alt="Original home interior photo">
+            </div>
+            <span class="compare-badge left">Before</span>
+            <span class="compare-badge right" id="after-badge">After</span>
+            <div class="compare-handle" id="compare-handle">
+              <div class="compare-knob" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="16" height="16"><path d="m7 5-4 5 4 5M13 5l4 5-4 5"/></svg>
+              </div>
+            </div>
+            <input type="range" min="0" max="100" value="18" class="compare-range" id="compare-range" aria-label="Before and after comparison slider">
+          </div>
+
+          <!-- Vermilion progress overlay -->
+          <div class="viz-progress" id="viz-progress" role="status" aria-live="polite">
+            <b id="viz-progress-title">Placing Lift In Your Home</b>
+            <div class="viz-bar-track"><i class="viz-bar-fill" id="viz-bar-fill"></i></div>
+            <span id="viz-progress-msg">Matching room perspective &amp; lighting…</span>
+          </div>
+        </div>
+
+        <!-- Draft placement fine-tune sliders (shown only when using client draft fallback) -->
+        <div class="draft-sliders" id="draft-sliders">
+          <label>Horizontal <input type="range" id="draft-x" min="15" max="85" value="34"></label>
+          <label>Floor Line <input type="range" id="draft-y" min="62" max="96" value="86"></label>
+          <label>Lift Scale <input type="range" id="draft-s" min="38" max="90" value="72"></label>
+        </div>
+
+        <div class="viz-status" id="viz-status" role="status"></div>
+
+        <div class="viz-out-actions">
+          <button type="button" class="btn-ghost" id="btn-download" disabled>Download Preview</button>
+          <button type="button" class="btn-primary" id="btn-wa-share">Send Preview on WhatsApp</button>
+        </div>
+      </div>
+
+      <!-- Right: Thumb-Friendly Scrollable Lift Selector -->
+      <div>
+        <div class="selector-head">
+          <b>Select Lift Model</b>
+          <span id="selected-label">Classic White/Gold PVE</span>
+        </div>
+        <div class="lift-strip" id="lift-strip" role="listbox" aria-label="Lift model selector"></div>
+        <p class="viz-prompt-note">
+          <b>Watermark-Free Engine:</b> Calls server-side <code>/api/visualize-lift</code> using
+          <code>OPENAI_API_KEY</code> from <code>.env</code> (never exposed to browser). When no server
+          key is configured, an instant zero-hang draft composite runs locally so you can still test
+          placement, Before/After sliding, download, and WhatsApp inquiry.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ engineering strip -->
+<section class="sec" style="padding-top:20px;padding-bottom:20px;">
+  <div class="sec-head" data-rv="fade">
+    <span class="k"><b>02.5</b> — Key Engineering</span>
+    <span class="rule"></span>
+    <span class="k">Architectural Fit</span>
+  </div>
+  <div class="eng-strip" data-rv="up">
+    <div class="eng-item"><span class="k">01</span><b>No Pit &amp; Head Room</b><p>Mounts directly on finished flooring without civil excavation.</p></div>
+    <div class="eng-item"><span class="k">02</span><b>Single Phase Operation</b><p>Runs reliably on standard household power supply.</p></div>
+    <div class="eng-item"><span class="k">03</span><b>No Civil Shaft</b><p>Self-supporting panoramic aluminum and glass cylinder or frame.</p></div>
+    <div class="eng-item"><span class="k">04</span><b>Existing &amp; New Bungalows</b><p>Clean retrofit installation with minimal disruption.</p></div>
+    <div class="eng-item"><span class="k">05</span><b>Duplex Apartments</b><p>Compact footprint crafted for open-plan modern living.</p></div>
+  </div>
+</section>
+
+<!-- ============================================================ chapter 03: pricing atlas -->
+<section class="sec" id="pricing">
+  <div class="sec-head" data-rv="fade">
+    <span class="k"><b>03</b> — Indicative Pricing Atlas</span>
+    <span class="rule"></span>
+    <span class="k">Guide Rates</span>
+  </div>
+
+  <div class="cur-head">
+    <h2 class="display h-sec" data-rv="up">Six configurations. Clear investment guide.</h2>
+    <p class="body-lg" data-rv="up">
+      Every Celcius Systems elevator is tailored to your villa’s floor height, glass tint, and cabin
+      finish. Use this atlas to plan your home upgrade before requesting a custom site quote.
+    </p>
+  </div>
+
+  <div class="cur" data-rv="up">
+    <article class="les">
+      <span class="k">01</span>
+      <h3>Mini Capsule Lift for Home</h3>
+      <p>Compact curved-glass footprint engineered for stylish duplex residences.</p>
+      <span class="t">~₹10,50,000</span><i class="bar"></i>
+    </article>
+    <article class="les">
+      <span class="k">02</span>
+      <h3>Residential House Lifts (2 Persons, Glass)</h3>
+      <p>Panoramic glass cabin up to G+2 with no headroom or pit room needed.</p>
+      <span class="t">~₹10,50,000 – ₹11,00,000</span><i class="bar"></i>
+    </article>
+    <article class="les">
+      <span class="k">03</span>
+      <h3>PVE 37 Vacuum / Capsule Glass Lift</h3>
+      <p>Self-supporting 360° air-driven elevator featuring USA pneumatic engineering.</p>
+      <span class="t">~₹11,50,000</span><i class="bar"></i>
+    </article>
+    <article class="les">
+      <span class="k">04</span>
+      <h3>Automatic Pneumatic Vacuum Elevator (2 Persons)</h3>
+      <p>Eco-friendly air pressure travel with smooth push-button cabin automation.</p>
+      <span class="t">~₹12,00,000</span><i class="bar"></i>
+    </article>
+    <article class="les">
+      <span class="k">05</span>
+      <h3>Hydraulic Lift for Home (4 Persons)</h3>
+      <p>Energy-saving piston drive crafted for smooth, quiet multi-person rides.</p>
+      <span class="t">~₹13,50,000</span><i class="bar"></i>
+    </article>
+    <article class="les">
+      <span class="k">06</span>
+      <h3>Hydraulic / Bucket Elevator Khanaman</h3>
+      <p>Heavy-duty vertical transport build designed for reliability and endurance.</p>
+      <span class="t">~₹13,99,999 – ₹14,00,000</span><i class="bar"></i>
+    </article>
+  </div>
+
+  <p class="price-note" data-rv="fade">
+    * Actual quotes vary by floor count, glass finish, and customization. Contact our Secunderabad team for a free site evaluation.
+  </p>
+</section>
+
+<!-- ============================================================ chapter 04: collection & brands -->
+<section class="sec" id="collection">
+  <div class="sec-head" data-rv="fade">
+    <span class="k"><b>04</b> — The Lift Collection &amp; Partners</span>
+    <span class="rule"></span>
+    <span class="k">4 Series · 6 Global Brands</span>
+  </div>
+
+  <div class="family-grid" data-rv="up">
+    <article class="family-card">
+      <div class="family-img"><img src="assets/lifts/pve-classic-white-gold.jpg" alt="PVE Vacuum Elevator" loading="lazy" decoding="async"></div>
+      <div class="family-body">
+        <span class="k">Series 01</span>
+        <h3>Vacuum Elevators</h3>
+        <p>Air pressure moves the cabin. Eco-friendly, self-supporting, 360° panoramic glass.</p>
+        <button type="button" data-pick-lift="pve-classic-white-gold">Try in AI Visualizer</button>
+      </div>
+    </article>
+    <article class="family-card">
+      <div class="family-img"><img src="assets/lifts/capsule-black-led-floor.jpg" alt="Capsule Lift" loading="lazy" decoding="async"></div>
+      <div class="family-body">
+        <span class="k">Series 02</span>
+        <h3>Capsule Lifts</h3>
+        <p>Curved glass cabins with glowing LED floors and refined black, silver, or red interiors.</p>
+        <button type="button" data-pick-lift="capsule-black-led-floor">Try in AI Visualizer</button>
+      </div>
+    </article>
+    <article class="family-card">
+      <div class="family-img"><img src="assets/lifts/square-black-grid.jpg" alt="Square Home Lift" loading="lazy" decoding="async"></div>
+      <div class="family-body">
+        <span class="k">Series 03</span>
+        <h3>Square Home Lifts</h3>
+        <p>Slim architectural steel-and-glass shafts that flood multi-level villas with natural light.</p>
+        <button type="button" data-pick-lift="square-black-grid">Try in AI Visualizer</button>
+      </div>
+    </article>
+    <article class="family-card">
+      <div class="family-img"><img src="assets/lifts/hydraulic-classic.jpg" alt="Hydraulic Home Lift" loading="lazy" decoding="async"></div>
+      <div class="family-body">
+        <span class="k">Series 04</span>
+        <h3>Hydraulic Lifts</h3>
+        <p>Fluid pressure pushes the piston up. Smooth, quiet, energy-saving 4-person travel.</p>
+        <button type="button" data-pick-lift="hydraulic-classic">Try in AI Visualizer</button>
+      </div>
+    </article>
+  </div>
+
+  <div class="brands-grid" data-rv="up" aria-label="International Partner Brands">
+    <div class="brand-item"><b>PVE</b><span>USA · Pneumatic Vacuum Elevators</span></div>
+    <div class="brand-item"><b>DomusLift / IGV</b><span>Italy · Luxury Home Lifts</span></div>
+    <div class="brand-item"><b>Star Lift</b><span>Dubai · Vacuum Lift Systems</span></div>
+    <div class="brand-item"><b>Stiltz Home Lifts</b><span>United Kingdom · Through-Floor</span></div>
+    <div class="brand-item"><b>Graand Prix</b><span>International Engineering</span></div>
+    <div class="brand-item"><b>Lifting Italia</b><span>Italy · Bespoke Vertical Mobility</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ contact -->
+<section class="sec" id="contact">
+  <div class="sec-head" data-rv="fade">
+    <span class="k"><b>05</b> — Request a Site Visit</span>
+    <span class="rule"></span>
+    <span class="k">Telangana &amp; Andhra Pradesh</span>
+  </div>
+
+  <div class="contact-panel" data-rv="up">
+    <div>
+      <h2 class="display h-sec">Talk directly with our engineers.</h2>
+      <p class="body-lg" style="margin-top:14px;">
+        Choose the dedicated line below — instant pricing and brochure quotes on Sales, or
+        schedule a home feasibility inspection with Support.
+      </p>
+
+      <div class="wa-dual">
+        <a class="wa-card primary" href="https://wa.me/919848448811?text=Hi%20Celcius%20Systems%2C%20I%20want%20details%20and%20a%20quote%20for%20a%20Home%20Lift." target="_blank" rel="noopener noreferrer" data-cursor>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20l1.1-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          <div><b>WhatsApp Sales &amp; Quotes</b><span>+91 98484 48811</span></div>
+        </a>
+        <a class="wa-card" href="https://wa.me/919848127154?text=Hi%20Celcius%20Systems%2C%20I%20would%20like%20to%20request%20a%20site%20visit." target="_blank" rel="noopener noreferrer" data-cursor>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="17" rx="1"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+          <div><b>WhatsApp Support &amp; Site Visit</b><span>+91 98481 27154</span></div>
+        </a>
+      </div>
+
+      <div style="margin-top:24px;font-size:13px;color:var(--bone-dim);line-height:1.7;">
+        <div><strong style="color:var(--bone);font-weight:500;">Showroom:</strong> Flat No. 101 / 102, Mahalaxmi Enclave, Plot No. 78/79, Syndicate Bank Colony, West Marredpally, Secunderabad, Telangana 500026, India.</div>
+        <div style="margin-top:8px;"><a class="gold-trim" href="https://maps.google.com/?q=Mahalaxmi+Enclave,+Syndicate+Bank+Colony,+West+Marredpally,+Secunderabad,+Telangana+500026" target="_blank" rel="noopener noreferrer">Open Showroom on Google Maps →</a></div>
+      </div>
+    </div>
+
+    <form class="visit-form" id="visit-form">
+      <input type="text" id="vf-name" placeholder="Full Name *" required aria-label="Full Name">
+      <input type="tel" id="vf-phone" placeholder="Phone Number *" required aria-label="Phone Number">
+      <input type="text" id="vf-city" placeholder="City / Area (e.g. Jubilee Hills, Vizag)" value="Hyderabad" aria-label="City or Area">
+      <select id="vf-model" aria-label="Preferred lift category">
+        <option>PVE Vacuum Elevator</option>
+        <option>Capsule Lift</option>
+        <option>Square Home Lift</option>
+        <option>Hydraulic Home Lift</option>
+      </select>
+      <textarea id="vf-notes" placeholder="Floors (e.g. G+1 duplex), new build or retrofit…"></textarea>
+      <button type="submit" class="btn-primary" style="width:100%;">Request Site Visit on WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============================================================ footer -->
+<footer class="foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <div class="brand">
+        <span class="brand-logo-wrap">
+          <img src="assets/celcius-logo.png" alt="Celcius Systems Since 2005" width="120" height="28" loading="lazy">
+        </span>
+        <span class="brand-tx"><b>CELCIUS SYSTEMS</b><i>SINCE 2005</i></span>
+      </div>
+      <p>Authorized Distributors of PVE Vacuum Elevators (USA) across Telangana &amp; Andhra Pradesh. Complete supply, installation, training, and after-sales care.</p>
+      <p style="font-size:12px;color:var(--muted);">Flat No. 101 / 102, Mahalaxmi Enclave, Plot No. 78/79, Syndicate Bank Colony, West Marredpally, Secunderabad, Telangana 500026, India.</p>
+    </div>
+
+    <div>
+      <h4>Direct Lines</h4>
+      <ul>
+        <li><a href="tel:+919848448811">+91 98484 48811</a></li>
+        <li><a href="tel:+919848127154">+91 98481 27154</a></li>
+        <li><a href="tel:+919848929560">+91 98489 29560</a></li>
+        <li><a href="tel:04040131475">040-40131475</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Email &amp; Navigation</h4>
+      <ul>
+        <li><a href="mailto:celciushot@yahoo.com">celciushot@yahoo.com</a></li>
+        <li><a href="mailto:celciussytems@gmail.com">celciussytems@gmail.com</a></li>
+        <li><a href="#visualizer">AI Home Lift Visualizer</a></li>
+        <li><a href="#pricing">Indicative Pricing</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot-base">
+    <span>© 2026 Celcius Systems — All Rights Reserved</span>
+    <span class="gold-trim">GST: 36AERPK6675E1Z0</span>
+    <span>Telangana &amp; Andhra Pradesh</span>
+  </div>
+</footer>
+
+</main>
+
+<!-- Sticky Mobile Bottom Action Bar -->
+<nav class="mobile-bar" aria-label="Quick mobile actions">
+  <a class="mbar-btn scan" href="#visualizer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-2h6l2 2h3v10H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+    <span>Scan Home</span>
+  </a>
+  <a class="mbar-btn" href="https://wa.me/919848448811?text=Hi%20Celcius%20Systems%2C%20I%20want%20details%20and%20a%20quote%20for%20a%20Home%20Lift." target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20l1.1-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
+    <span>WA Sales</span>
+  </a>
+  <a class="mbar-btn" href="https://wa.me/919848127154?text=Hi%20Celcius%20Systems%2C%20I%20would%20like%20to%20request%20a%20site%20visit." target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="17" rx="1"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+    <span>WA Support</span>
+  </a>
+</nav>
+
+<script>
+(function () {
+  'use strict';
+
+  const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const COARSE = matchMedia('(hover: none)').matches;
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+  const WA_SALES = '919848448811';
+  const WA_SUPPORT = '919848127154';
+
+  const LIFTS = [
+    { id: 'pve-classic-white-gold', cat: 'PVE Vacuum', name: 'Classic White/Gold PVE Vacuum Elevator', finish: 'White frame, gold glass, red carpet', img: 'assets/lifts/pve-classic-white-gold.jpg' },
+    { id: 'pve-vibrant-yellow', cat: 'PVE Vacuum', name: 'Vibrant Yellow PVE Vacuum Elevator', finish: 'Yellow aluminum, amber panoramic glass', img: 'assets/lifts/pve-vibrant-yellow.jpg' },
+    { id: 'pve-elegant-silver', cat: 'PVE Vacuum', name: 'Elegant Silver PVE Vacuum Elevator', finish: 'Brushed silver shroud, pearl columns', img: 'assets/lifts/pve-elegant-silver.jpg' },
+    { id: 'pve-smoked-black', cat: 'PVE Vacuum', name: 'Smoked Black PVE Vacuum Elevator', finish: 'Obsidian black frame, smoked glass', img: 'assets/lifts/pve-smoked-black.jpg' },
+    { id: 'pve-burnt-orange', cat: 'PVE Vacuum', name: 'Burnt Orange PVE Vacuum Elevator', finish: 'Terracotta orange frame, perforated skirt', img: 'assets/lifts/pve-burnt-orange.jpg' },
+    { id: 'capsule-black-led-floor', cat: 'Capsule', name: 'Contemporary Black Glass Capsule Lift', finish: 'Gloss black ring, glowing LED floor', img: 'assets/lifts/capsule-black-led-floor.jpg' },
+    { id: 'capsule-grey-red-carpet', cat: 'Capsule', name: 'Modern Grey/Red Carpet Capsule Lift', finish: 'Gunmetal grey frame, triple ceiling LEDs', img: 'assets/lifts/capsule-grey-red-carpet.jpg' },
+    { id: 'square-black-grid', cat: 'Square', name: 'Black Grid Square Home Lift', finish: 'Matte black steel grid glass shaft', img: 'assets/lifts/square-black-grid.jpg' },
+    { id: 'square-cream-white', cat: 'Square', name: 'Minimal Cream/White Square Home Lift', finish: 'Ivory frame, full-height glass swing door', img: 'assets/lifts/square-cream-white.jpg' },
+    { id: 'hydraulic-classic', cat: 'Hydraulic', name: 'Classic Hydraulic Home Lift', finish: 'Brushed silver glass cabin, royal blue piston', img: 'assets/lifts/hydraulic-classic.jpg' }
+  ];
+
+  /* ------------------------------------------------ viewport fix (--vw) */
+  function syncViewport() {
+    const w = document.documentElement.clientWidth || innerWidth;
+    document.documentElement.style.setProperty('--vw', w + 'px');
+  }
+  syncViewport();
+  addEventListener('resize', syncViewport, { passive: true });
+  addEventListener('orientationchange', () => setTimeout(syncViewport, 200), { passive: true });
+
+  /* ------------------------------------------------ film grain overlay */
+  function buildGrain() {
+    const c = document.createElement('canvas');
+    c.width = 180; c.height = 180;
+    const x = c.getContext('2d');
+    const im = x.createImageData(180, 180), d = im.data;
+    let seed = 9;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    for (let i = 0; i < 180 * 180; i++) {
+      const v = 112 + rnd() * 88;
+      d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = v; d[i * 4 + 3] = 255;
+    }
+    x.putImageData(im, 0, 0);
+    $('#grain').style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  }
+  buildGrain();
+
+  /* ------------------------------------------------ lightweight ambient particles */
+  function initAmbient() {
+    if (REDUCE) return;
+    const canvas = $('#ambient-canvas');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    let W = 0, H = 0, running = true;
+    const count = COARSE ? 18 : 34;
+    const pts = [];
+
+    function resizeCanvas() {
+      W = document.documentElement.clientWidth || innerWidth;
+      H = document.documentElement.clientHeight || innerHeight;
+      canvas.width = W; canvas.height = H;
+    }
+    resizeCanvas();
+    addEventListener('resize', resizeCanvas, { passive: true });
+
+    for (let i = 0; i < count; i++) {
+      pts.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 0.9 + Math.random() * 1.9,
+        vy: 0.14 + Math.random() * 0.28,
+        vx: (Math.random() - 0.5) * 0.18,
+        a: 0.12 + Math.random() * 0.34,
+        warm: Math.random() > 0.58
+      });
+    }
+
+    document.addEventListener('visibilitychange', () => { running = !document.hidden; });
+
+    function tick() {
+      if (running) {
+        ctx.clearRect(0, 0, W, H);
+        // subtle architectural vertical hairline grid
+        ctx.strokeStyle = 'rgba(223,231,224,0.025)';
+        ctx.lineWidth = 1;
+        const step = W < 640 ? 96 : 160;
+        for (let x = step; x < W; x += step) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+        }
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i];
+          p.y -= p.vy; p.x += p.vx;
+          if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+          if (p.x < -10) p.x = W + 10;
+          if (p.x > W + 10) p.x = -10;
+          ctx.fillStyle = p.warm
+            ? `rgba(255,90,60,${p.a.toFixed(2)})`
+            : `rgba(223,231,224,${(p.a * 0.65).toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  initAmbient();
+
+  /* ------------------------------------------------ word-by-word masked reveal */
+  function splitWords() {
+    if (REDUCE) return;
+    $$('h1.display, h2.display').forEach((heading) => {
+      const lines = heading.querySelectorAll('.mask-line');
+      const targets = lines.length ? Array.from(lines) : [heading];
+      targets.forEach((target) => {
+        if (target.dataset.wordReady === 'true') return;
+        const text = target.textContent.replace(/\s+/g, ' ').trim();
+        if (!text) return;
+        target.dataset.wordReady = 'true';
+        target.classList.add('word-reveal');
+        target.setAttribute('aria-label', text);
+        target.textContent = '';
+        text.split(' ').forEach((w, i) => {
+          if (i) target.appendChild(document.createTextNode(' '));
+          const mask = document.createElement('span');
+          mask.className = 'word-mask'; mask.setAttribute('aria-hidden', 'true');
+          const inner = document.createElement('span');
+          inner.className = 'word'; inner.textContent = w;
+          inner.style.setProperty('--word-delay', (i * 68) + 'ms');
+          mask.appendChild(inner); target.appendChild(mask);
+        });
+      });
+    });
+  }
+  splitWords();
+
+  function wireReveals() {
+    const items = $$('[data-rv], .mask-line, h2.display');
+    const heroItems = items.filter((el) => el.closest('#hero'));
+    const rest = items.filter((el) => !el.closest('#hero'));
+
+    heroItems.forEach((el, i) => {
+      setTimeout(() => el.classList.add('rv-in'), REDUCE ? 0 : 90 + i * 75);
+    });
+
+    if (REDUCE) { rest.forEach((el) => el.classList.add('rv-in')); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        e.target.classList.add('rv-in');
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+    rest.forEach((el) => io.observe(el));
+  }
+  wireReveals();
+
+  /* ------------------------------------------------ scroll parallax (shaft cabin + hero video) */
+  const cabin = $('#shaft-cabin');
+  const heroVideo = $('#hero-video');
+  const nav = $('#nav');
+  let lastY = 0, tickingScroll = false;
+
+  function onScrollUpdate() {
+    tickingScroll = false;
+    const y = scrollY || 0;
+    const vh = document.documentElement.clientHeight || innerHeight;
+    const maxS = Math.max(1, document.documentElement.scrollHeight - vh);
+    const prog = Math.min(1, Math.max(0, y / maxS));
+
+    nav.classList.toggle('stuck', y > 32);
+    nav.classList.toggle('hide', !nav.classList.contains('menu-open') && y > lastY + 6 && y > vh * 0.72);
+    lastY = y;
+
+    if (!REDUCE && cabin) {
+      const travel = Math.max(0, vh * 0.68);
+      cabin.style.transform = `translate3d(-50%, ${(prog * travel).toFixed(1)}px, 0)`;
+    }
+    if (!REDUCE && heroVideo && y < vh * 1.15) {
+      const t = Math.min(1, y / vh);
+      heroVideo.style.transform = `scale(${(1.03 + t * 0.1).toFixed(3)}) translate3d(0, ${(t * 48).toFixed(1)}px, 0)`;
+    }
+  }
+  addEventListener('scroll', () => {
+    if (!tickingScroll) {
+      tickingScroll = true;
+      requestAnimationFrame(onScrollUpdate);
+    }
+  }, { passive: true });
+  onScrollUpdate();
+
+  /* ------------------------------------------------ navigation & mobile drawer */
+  const burger = $('.nav-burger');
+  const closeMenu = () => {
+    nav.classList.remove('menu-open');
+    burger.classList.remove('active');
+    burger.setAttribute('aria-expanded', 'false');
+    document.documentElement.classList.remove('nav-open');
+  };
+  burger.addEventListener('click', () => {
+    const open = !nav.classList.contains('menu-open');
+    if (open) nav.classList.remove('hide');
+    nav.classList.toggle('menu-open', open);
+    burger.classList.toggle('active', open);
+    burger.setAttribute('aria-expanded', String(open));
+    document.documentElement.classList.toggle('nav-open', open);
+  });
+  $$('.nav-link').forEach((a) => a.addEventListener('click', closeMenu));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+  addEventListener('resize', () => { if ((document.documentElement.clientWidth || innerWidth) > 820) closeMenu(); }, { passive: true });
+
+  $$('a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const href = a.getAttribute('href');
+      if (!href || href === '#') return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      scrollTo({ top: href === '#top' ? 0 : Math.max(0, target.offsetTop - 56), behavior: REDUCE ? 'auto' : 'smooth' });
+    });
+  });
+
+  // Hero video controls
+  const btnPlay = $('#btn-play');
+  const btnMute = $('#btn-mute');
+  if (heroVideo && btnPlay && btnMute) {
+    btnPlay.addEventListener('click', () => {
+      if (heroVideo.paused) { heroVideo.play().catch(() => {}); btnPlay.textContent = 'Pause'; btnPlay.setAttribute('aria-label', 'Pause background video'); }
+      else { heroVideo.pause(); btnPlay.textContent = 'Play'; btnPlay.setAttribute('aria-label', 'Play background video'); }
+    });
+    btnMute.addEventListener('click', () => {
+      heroVideo.muted = !heroVideo.muted;
+      btnMute.textContent = heroVideo.muted ? 'Unmute' : 'Mute';
+      btnMute.setAttribute('aria-label', heroVideo.muted ? 'Unmute background video' : 'Mute background video');
+    });
+  }
+
+  // Hero chapter index jumps to visualizer or collection
+  $$('[data-jump-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      $$('[data-jump-cat]').forEach((b) => b.classList.toggle('on', b === btn));
+      const cat = btn.dataset.jumpCat;
+      const match = LIFTS.find((l) => l.id.startsWith(cat));
+      if (match) selectLift(match.id, false);
+      const sec = $('#collection');
+      if (sec) scrollTo({ top: sec.offsetTop - 56, behavior: REDUCE ? 'auto' : 'smooth' });
+    });
+  });
+
+  /* ------------------------------------------------ fine-pointer cursor dot */
+  if (!COARSE) {
+    const dot = $('#cursor');
+    let cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy;
+    addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+    $$('[data-cursor], a, button').forEach((el) => {
+      el.addEventListener('mouseenter', () => dot.classList.add('act'));
+      el.addEventListener('mouseleave', () => dot.classList.remove('act'));
+    });
+    (function loop() {
+      cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2;
+      dot.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* ------------------------------------------------ AI Home Lift Visualizer */
+  let selectedLift = LIFTS[0];
+  let roomDataUrl = '';
+  let generatedUrl = '';
+  let mode = null; // 'ai' | 'draft' | null
+  let isBusy = false;
+  let aiEndpointReady = false;
+
+  // Check server OpenAI status cleanly once so we avoid noisy 503 requests when unconfigured
+  fetch('/api/visualize-lift/status')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => { aiEndpointReady = Boolean(d && d.configured); })
+    .catch(() => { aiEndpointReady = false; });
+
+  const strip = $('#lift-strip');
+  const selectedLabel = $('#selected-label');
+  const roomMeta = $('#room-meta');
+  const vizEmpty = $('#viz-empty');
+  const roomOnlyImg = $('#room-only-img');
+  const compareLayer = $('#compare-layer');
+  const beforeImg = $('#before-img');
+  const afterImg = $('#after-img');
+  const afterBadge = $('#after-badge');
+  const compareBefore = $('#compare-before');
+  const compareHandle = $('#compare-handle');
+  const compareRange = $('#compare-range');
+  const vizProgress = $('#viz-progress');
+  const vizBarFill = $('#viz-bar-fill');
+  const vizProgressTitle = $('#viz-progress-title');
+  const vizProgressMsg = $('#viz-progress-msg');
+  const vizStatus = $('#viz-status');
+  const btnDownload = $('#btn-download');
+  const draftSliders = $('#draft-sliders');
+  const draftX = $('#draft-x');
+  const draftY = $('#draft-y');
+  const draftS = $('#draft-s');
+
+  function setStatus(msg, isErr) {
+    if (!msg) { vizStatus.className = 'viz-status'; vizStatus.textContent = ''; return; }
+    vizStatus.textContent = msg;
+    vizStatus.className = 'viz-status on' + (isErr ? ' is-err' : '');
+  }
+
+  function setSlider(pct) {
+    const v = Math.max(0, Math.min(100, Number(pct)));
+    compareBefore.style.clipPath = `inset(0 ${100 - v}% 0 0)`;
+    compareHandle.style.left = v + '%';
+    compareRange.value = String(Math.round(v));
+  }
+  compareRange.addEventListener('input', (e) => setSlider(e.target.value));
+
+  function renderStrip() {
+    strip.innerHTML = '';
+    LIFTS.forEach((lift) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'lift-chip' + (lift.id === selectedLift.id ? ' on' : '');
+      btn.setAttribute('role', 'option');
+      btn.setAttribute('aria-selected', String(lift.id === selectedLift.id));
+      btn.innerHTML =
+        `<span class="lift-chip-img"><img src="${lift.img}" alt="${lift.name}" loading="lazy" decoding="async"></span>` +
+        `<span class="lift-chip-cat">${lift.cat}</span>` +
+        `<span class="lift-chip-name">${lift.name.replace(/ (PVE Vacuum Elevator|Capsule Lift|Square Home Lift|Home Lift)/, '')}</span>`;
+      btn.addEventListener('click', () => selectLift(lift.id, true));
+      strip.appendChild(btn);
+    });
+  }
+
+  function selectLift(id, triggerRender) {
+    const found = LIFTS.find((l) => l.id === id);
+    if (!found) return;
+    selectedLift = found;
+    selectedLabel.textContent = found.name;
+    $$('.lift-chip').forEach((el, i) => {
+      const active = LIFTS[i].id === found.id;
+      el.classList.toggle('on', active);
+      el.setAttribute('aria-selected', String(active));
+    });
+    if (triggerRender && roomDataUrl) {
+      void generatePreview(found);
+    }
+  }
+  renderStrip();
+
+  // Wire "Try in AI Visualizer" buttons from Collection cards
+  $$('[data-pick-lift]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectLift(btn.dataset.pickLift, Boolean(roomDataUrl));
+      const sec = $('#visualizer');
+      if (sec) scrollTo({ top: sec.offsetTop - 52, behavior: REDUCE ? 'auto' : 'smooth' });
+    });
+  });
+
+  // Zero-hang async image compression (max 1024px, JPEG 0.78) using createObjectURL + decode
+  async function compressPhoto(file) {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = url;
+      if (img.decode) {
+        await img.decode();
+      } else {
+        await new Promise((res, rej) => { img.onload = res; img.onerror = rej; });
+      }
+      const maxDim = 1024;
+      let w = img.naturalWidth || img.width;
+      let h = img.naturalHeight || img.height;
+      if (w > maxDim || h > maxDim) {
+        const s = maxDim / Math.max(w, h);
+        w = Math.max(1, Math.round(w * s));
+        h = Math.max(1, Math.round(h * s));
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      return canvas.toDataURL('image/jpeg', 0.78);
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  async function handleFile(file) {
+    if (!file) return;
+    if (!file.type || !file.type.startsWith('image/')) {
+      return setStatus('Please select a valid image file (JPG, PNG, or WebP).', true);
+    }
+    setStatus('');
+    roomMeta.textContent = 'Compressing photo…';
+    try {
+      roomDataUrl = await compressPhoto(file);
+      roomMeta.textContent = `Ready · ${file.name || 'Home Photo'}`;
+      vizEmpty.style.display = 'none';
+      compareLayer.style.display = 'none';
+      draftSliders.classList.remove('on');
+      btnDownload.disabled = true;
+      roomOnlyImg.src = roomDataUrl;
+      roomOnlyImg.style.display = 'block';
+      generatedUrl = '';
+      mode = null;
+      await generatePreview(selectedLift);
+    } catch {
+      roomMeta.textContent = 'Failed to load photo';
+      setStatus('Could not read the selected photo. Please try another JPG/PNG image.', true);
+    }
+  }
+
+  $('#btn-camera').addEventListener('click', () => $('#camera-input').click());
+  $('#btn-gallery').addEventListener('click', () => $('#gallery-input').click());
+  $('#camera-input').addEventListener('change', (e) => { handleFile(e.target.files[0]); e.target.value = ''; });
+  $('#gallery-input').addEventListener('change', (e) => { handleFile(e.target.files[0]); e.target.value = ''; });
+
+  // Sample foyer quick test
+  $('#btn-sample').addEventListener('click', async () => {
+    setStatus('');
+    roomMeta.textContent = 'Loading sample Hyderabad foyer…';
+    try {
+      const res = await fetch('assets/sample-room-foyer.jpg');
+      const blob = await res.blob();
+      roomDataUrl = await compressPhoto(blob);
+      roomMeta.textContent = 'Sample · Hyderabad Duplex Foyer';
+      vizEmpty.style.display = 'none';
+      roomOnlyImg.style.display = 'none';
+      await generatePreview(selectedLift);
+    } catch {
+      setStatus('Unable to load sample foyer image.', true);
+    }
+  });
+
+  // Zero-hang local draft cutout composite (fallback when OPENAI_API_KEY is unset)
+  async function renderDraftComposite(lift) {
+    const loadImg = (src) => new Promise((resolve, reject) => {
+      const i = new Image();
+      i.decoding = 'async';
+      i.onload = () => resolve(i);
+      i.onerror = reject;
+      i.src = src;
+    });
+    const [roomImg, liftImg] = await Promise.all([loadImg(roomDataUrl), loadImg(lift.img)]);
+    const canvas = document.createElement('canvas');
+    canvas.width = roomImg.naturalWidth || 1024;
+    canvas.height = roomImg.naturalHeight || 768;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(roomImg, 0, 0, canvas.width, canvas.height);
+
+    const off = document.createElement('canvas');
+    off.width = 480;
+    off.height = Math.round(off.width * (liftImg.naturalHeight / Math.max(1, liftImg.naturalWidth)));
+    const octx = off.getContext('2d');
+    octx.drawImage(liftImg, 0, 0, off.width, off.height);
+    const id = octx.getImageData(0, 0, off.width, off.height);
+    const d = id.data, w = off.width, h = off.height;
+    const seen = new Uint8Array(w * h);
+    const stack = [];
+    const isBg = (p) => {
+      const r = d[p * 4], g = d[p * 4 + 1], b = d[p * 4 + 2];
+      return r > 228 && g > 228 && b > 226 && Math.max(r, g, b) - Math.min(r, g, b) < 26;
+    };
+    for (let x = 0; x < w; x++) { stack.push(x, (h - 1) * w + x); }
+    for (let y = 0; y < h; y++) { stack.push(y * w, y * w + (w - 1)); }
+    while (stack.length) {
+      const cur = stack.pop();
+      if (seen[cur]) continue;
+      seen[cur] = 1;
+      if (!isBg(cur)) continue;
+      d[cur * 4 + 3] = 0;
+      const x = cur % w, y = (cur - x) / w;
+      if (x > 0 && !seen[cur - 1]) stack.push(cur - 1);
+      if (x < w - 1 && !seen[cur + 1]) stack.push(cur + 1);
+      if (y > 0 && !seen[cur - w]) stack.push(cur - w);
+      if (y < h - 1 && !seen[cur + w]) stack.push(cur + w);
+    }
+    octx.putImageData(id, 0, 0);
+
+    let minX = w, minY = h, maxX = 0, maxY = 0;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      if (d[(y * w + x) * 4 + 3] > 24) {
+        if (x < minX) minX = x; if (x > maxX) maxX = x;
+        if (y < minY) minY = y; if (y > maxY) maxY = y;
+      }
+    }
+    const cw = Math.max(1, maxX - minX), ch = Math.max(1, maxY - minY);
+    const drawH = canvas.height * (Number(draftS.value) / 100);
+    const drawW = drawH * (cw / ch);
+    const cx = canvas.width * (Number(draftX.value) / 100);
+    const baseY = canvas.height * (Number(draftY.value) / 100);
+    const dx = cx - drawW / 2, dy = baseY - drawH;
+
+    // Ground contact shadow
+    const sg = ctx.createRadialGradient(cx, baseY - 2, drawW * 0.08, cx, baseY - 2, drawW * 0.72);
+    sg.addColorStop(0, 'rgba(5,7,10,0.42)');
+    sg.addColorStop(1, 'rgba(5,7,10,0)');
+    ctx.fillStyle = sg;
+    ctx.beginPath();
+    ctx.ellipse(cx, baseY - 3, drawW * 0.66, drawW * 0.14, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Subtle floor reflection
+    ctx.save();
+    ctx.globalAlpha = 0.15;
+    ctx.translate(dx, baseY + drawH - 3);
+    ctx.scale(1, -0.32);
+    ctx.drawImage(off, minX, minY, cw, ch, 0, 0, drawW, drawH);
+    ctx.restore();
+
+    // Lift cutout
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.28)';
+    ctx.shadowBlur = 18;
+    ctx.shadowOffsetX = 10;
+    ctx.drawImage(off, minX, minY, cw, ch, dx, dy, drawW, drawH);
+    ctx.restore();
+
+    return canvas.toDataURL('image/jpeg', 0.9);
+  }
+
+  let draftTimer = 0;
+  [draftX, draftY, draftS].forEach((sl) => {
+    sl.addEventListener('input', () => {
+      if (mode !== 'draft' || !roomDataUrl) return;
+      clearTimeout(draftTimer);
+      draftTimer = setTimeout(async () => {
+        generatedUrl = await renderDraftComposite(selectedLift);
+        afterImg.src = generatedUrl;
+      }, 60);
+    });
+  });
+
+  async function generatePreview(lift) {
+    if (!roomDataUrl || isBusy) return;
+    isBusy = true;
+    setStatus('');
+    vizProgress.classList.add('on');
+    vizProgressTitle.textContent = 'Generating ' + lift.cat + ' Preview';
+    vizProgressMsg.textContent = 'Matching room perspective, lighting & ceiling height…';
+    let pct = 14;
+    vizBarFill.style.right = (100 - pct) + '%';
+    const ticker = setInterval(() => {
+      pct = Math.min(88, pct + (pct < 55 ? 10 : 4));
+      vizBarFill.style.right = (100 - pct) + '%';
+    }, 320);
+
+    const prompt = `Place the selected ${lift.name} (${lift.finish}) realistically inside the provided home interior photo. Match room perspective, floor reflections, natural lighting, shadows, and ceiling height seamlessly while keeping the rest of the room unchanged.`;
+
+    try {
+      if (!aiEndpointReady) {
+        throw new Error('FALLBACK_DRAFT');
+      }
+      const resp = await fetch('/api/visualize-lift', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          liftName: lift.name,
+          liftFinish: lift.finish,
+          liftImagePath: lift.img,
+          roomImage: roomDataUrl,
+          roomMimeType: 'image/jpeg',
+          prompt
+        })
+      });
+
+      const ct = resp.headers.get('content-type') || '';
+      if (!resp.ok || !ct.includes('application/json')) {
+        throw new Error('FALLBACK_DRAFT');
+      }
+      const data = await resp.json();
+      if (!data.imageBase64) throw new Error('FALLBACK_DRAFT');
+
+      generatedUrl = `data:${data.mimeType || 'image/png'};base64,${data.imageBase64}`;
+      mode = 'ai';
+      afterBadge.textContent = 'After · AI Render';
+      draftSliders.classList.remove('on');
+      setStatus(`Rendered ${lift.name} seamlessly via /api/visualize-lift (watermark-free).`, false);
+    } catch {
+      // Smooth local fallback keeps mobile UX instant & never blocked
+      generatedUrl = await renderDraftComposite(lift);
+      mode = 'draft';
+      afterBadge.textContent = 'After · Draft Preview';
+      draftSliders.classList.add('on');
+      setStatus('Showing instant client-side placement draft. Add OPENAI_API_KEY in .env and run server.mjs to enable watermark-free photorealistic AI rendering.', false);
+    } finally {
+      clearInterval(ticker);
+      vizBarFill.style.right = '0%';
+      setTimeout(() => vizProgress.classList.remove('on'), 180);
+      roomOnlyImg.style.display = 'none';
+      vizEmpty.style.display = 'none';
+      beforeImg.src = roomDataUrl;
+      afterImg.src = generatedUrl;
+      compareLayer.style.display = 'block';
+      setSlider(18);
+      btnDownload.disabled = !generatedUrl;
+      isBusy = false;
+    }
+  }
+
+  btnDownload.addEventListener('click', () => {
+    if (!generatedUrl) return;
+    const a = document.createElement('a');
+    a.href = generatedUrl;
+    a.download = `celcius-systems-${selectedLift.id}.jpg`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+
+  $('#btn-wa-share').addEventListener('click', async () => {
+    const msg = `Hi Celcius Systems, I previewed the ${selectedLift.name} inside my home using your AI Visualizer. Please share a detailed quote and site visit slot.`;
+    if (generatedUrl && navigator.share && navigator.canShare) {
+      try {
+        const b = await (await fetch(generatedUrl)).blob();
+        const file = new File([b], `celcius-${selectedLift.id}.jpg`, { type: b.type || 'image/jpeg' });
+        if (navigator.canShare({ files: [file] })) {
+          await navigator.share({ title: 'Celcius Systems Lift Preview', text: msg, files: [file] });
+          return;
+        }
+      } catch { /* fallback to WhatsApp link */ }
+    }
+    window.open(`https://wa.me/${WA_SALES}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+  });
+
+  /* ------------------------------------------------ site visit form */
+  $('#visit-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = $('#vf-name').value.trim();
+    const phone = $('#vf-phone').value.trim();
+    const city = $('#vf-city').value.trim();
+    const model = $('#vf-model').value;
+    const notes = $('#vf-notes').value.trim();
+    const msg = `Hi Celcius Systems, I would like to request a site visit.\n• Name: ${name}\n• Phone: ${phone}\n• City: ${city}\n• Lift Interest: ${model}${notes ? `\n• Notes: ${notes}` : ''}`;
+    window.open(`https://wa.me/${WA_SUPPORT}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+  });
+})();
+</script>
+</body>
 </html>

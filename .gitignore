@@ -1,15 +1,7 @@
-# Dependencies
-node_modules/
-
-# Production build
-dist/
-
-# Environment variables (contains secrets)
-.env
-.env.local
-.env.*.local
-
-# Logs & OS files
-*.log
 .DS_Store
-Thumbs.db
+.env
+.env.*
+.claude/
+*.log
+node_modules/
+dist/
