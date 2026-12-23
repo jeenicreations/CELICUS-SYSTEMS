@@ -117,7 +117,7 @@ export default defineConfig(({ mode }) => {
               const form = new FormData();
               form.append('model', env.OPENAI_IMAGE_MODEL || 'gpt-image-1');
               form.append('prompt', prompt);
-              form.append('size', 'auto');
+              form.append('size', '1024x1536');
               form.append('quality', 'medium');
               form.append('image[]', new Blob([room.buffer], { type: room.mime }), 'room.jpg');
 
